@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Profesional | Valeria Muñeton Jimenez</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #75465b;
+            --secondary: #d889a8;
+            --background: #fff0f5;
+            --white: #ffffff;
+            --text: #634b57;
+            --light: #f9dce8;
+            --accent: #b85f83;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--light);
+        }
+
+        .btn-pdf {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-pdf:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* PORTADA */
+
+        .hero {
+            min-height: 440px;
+            padding: 100px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #d889a8, #75465b);
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .profile-photo {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            object-position: center 35%;
+            border-radius: 50%;
+            border: 6px solid white;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.20);
+            flex-shrink: 0;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .profile-photo {
+                width: 175px;
+                height: 175px;
+            }
+        }
+
+        /* SECCIONES */
+
+        section {
+            padding: 65px 10%;
+            scroll-margin-top: 90px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary);
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--light);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 18px rgba(117, 70, 91, 0.08);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .about-text {
+            text-align: justify;
+        }
+
+        /* FORMACIÓN Y PROYECTOS */
+
+        .formation-grid,
+        .skills-grid,
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        /* HABILIDADES */
+
+        .skill-item {
+            background: var(--white);
+            border: 1px solid var(--light);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(117, 70, 91, 0.06);
+        }
+
+        .skill-item span {
+            display: block;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        /* PROYECTOS */
+
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            border-top: 5px solid var(--secondary);
+            box-shadow: 0 5px 18px rgba(117, 70, 91, 0.08);
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        /* CONTACTO */
+
+        .contact-container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 18px 22px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--secondary);
+            overflow-wrap: anywhere;
+        }
+
+        .contact-item strong {
+            color: var(--primary);
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 75px 7%;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero h2 {
+                font-size: 19px;
+            }
+
+            section {
+                padding: 45px 7%;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+        }
+
+        /* IMPRESIÓN */
+
+        @media print {
+            header nav,
+            .btn-pdf {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            section {
+                padding: 30px 8%;
+            }
+
+            .card,
+            .project-card,
+            .skill-item,
+            .contact-item {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header>
+        <div class="logo">Valeria Muñeton Jimenez.</div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="#formacion">Formación</a>
+            <a href="#certificaciones">Certificaciones</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#experiencia">Experiencia</a>
+            <a href="#contacto">Contacto</a>
+
+            <button class="btn-pdf"
+                data-html2canvas-ignore="true"
+                onclick="descargarPDF()">
+                ↓ Descargar PDF
+            </button>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO DEL PORTAFOLIO -->
+
+    <div id="portafolio">
+
+        <!-- INICIO -->
+
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+
+                <!-- FOTOGRAFÍA INTEGRADA -->
+                <img
+                    src="data:image/jpeg;base64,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"
+                    alt="Fotografía de perfil de Valeria"
+                    class="profile-photo"
+                >
+
+                <div class="hero-text">
+                    <h1>Valeria Muñeton Jimenez</h1>
+                    <h2>Estudiante de Administración Tecnológica</h2>
+                    <p>Institución Universitaria ITM | Octavo semestre</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SOBRE MÍ -->
+
+        <section id="sobre-mi">
+            <h2 class="section-title">Sobre mí</h2>
+
+            <div class="card">
+                <h3>Perfil profesional</h3>
+
+                <p class="about-text">
+                    Estudiante de octavo semestre de la institucion
+                    universitaria ITM, ciudadano global que cuenta
+                    con formación integral, con cualidades éticas
+                    y de autonomía para su desarrollo profesional,
+                    con capacidad para planear, organizar, dirigir,
+                    controlar y evaluar los procesos de gestión del
+                    conocimiento, tecnología e innovación,
+                    alineándolos con la estrategia para el logro
+                    de los objetivos de las organizaciones en las
+                    que interviene, lo cual le permite tomar
+                    decisiones en contextos complejos, dinámicos
+                    e inciertos.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Intereses personales</h3>
+
+                <p>
+                    Me interesa aprender cosas nuevas, fortalecer
+                    mis conocimientos y desarrollar habilidades
+                    que contribuyan a mi crecimiento personal
+                    y profesional. Disfruto bailar, escuchar música,
+                    pasear y compartir tiempo con mi familia.
+                </p>
+            </div>
+        </section>
+
+        <!-- FORMACIÓN ACADÉMICA -->
+
+        <section id="formacion">
+            <h2 class="section-title">Formación académica</h2>
+
+            <div class="formation-grid">
+
+                <div class="card">
+                    <h3>Administración Tecnológica</h3>
+                    <p><strong>Institución:</strong> Institución Universitaria ITM</p>
+                    <p><strong>Estado:</strong> En curso</p>
+                    <p><strong>Semestre:</strong> Octavo</p>
+                </div>
+
+                <div class="card">
+                    <h3>Media técnica en audiovisuales</h3>
+                    <p><strong>Formación:</strong> Educación media técnica</p>
+                    <p><strong>Estado:</strong> Finalizada</p>
+                </div>
+
+                <div class="card">
+                    <h3>Bachiller académico</h3>
+                    <p><strong>Formación:</strong> Educación secundaria</p>
+                    <p><strong>Estado:</strong> Finalizada</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CERTIFICACIONES -->
+
+        <section id="certificaciones">
+            <h2 class="section-title">
+                Certificaciones y cursos complementarios
+            </h2>
+
+            <div class="formation-grid">
+                <div class="card">
+                    <h3>Curso de Excel</h3>
+                    <p><strong>Plataforma:</strong> Coursera</p>
+                    <p>
+                        Formación complementaria en el manejo
+                        de Excel y herramientas para la organización
+                        y análisis de información.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HABILIDADES -->
+
+        <section id="habilidades">
+            <h2 class="section-title">Habilidades y competencias</h2>
+
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <span>📊</span>
+                    Manejo de Excel
+                </div>
+
+                <div class="skill-item">
+                    <span>🎨</span>
+                    Diseño en Canva
+                </div>
+
+                <div class="skill-item">
+                    <span>💡</span>
+                    Innovación
+                </div>
+
+                <div class="skill-item">
+                    <span>📋</span>
+                    Gestión administrativa
+                </div>
+
+                <div class="skill-item">
+                    <span>📈</span>
+                    Análisis de información
+                </div>
+
+                <div class="skill-item">
+                    <span>🌱</span>
+                    Aprendizaje continuo
+                </div>
+            </div>
+        </section>
+
+        <!-- PROYECTOS -->
+
+        <section id="proyectos">
+            <h2 class="section-title">
+                Proyectos académicos y profesionales
+            </h2>
+
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <h3>Proyectos pasados</h3>
+                    <p>
+                        Durante mi formación universitaria he
+                        desarrollado ejercicios de análisis de
+                        datos y proyectos relacionados con la
+                        gestión tecnológica, aplicando conocimientos
+                        y herramientas para interpretar información
+                        y comprender procesos organizacionales.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Proyectos presentes</h3>
+                    <p>
+                        Actualmente no me encuentro desarrollando
+                        proyectos específicos. Continúo fortaleciendo
+                        mis conocimientos y competencias mediante
+                        mi formación académica.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Proyectos futuros</h3>
+                    <p>
+                        Me interesa desarrollar propuestas de
+                        innovación tecnológica, fortalecer mis
+                        conocimientos financieros y participar
+                        en proyectos empresariales que contribuyan
+                        al crecimiento y mejoramiento de las
+                        organizaciones.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EXPERIENCIA PROFESIONAL -->
+
+        <section id="experiencia">
+            <h2 class="section-title">Experiencia profesional</h2>
+
+            <div class="card">
+                <h3>Formación y desarrollo profesional</h3>
+
+                <p>
+                    Actualmente no cuento con experiencia laboral
+                    formal. Sin embargo, durante mi formación en
+                    Administración Tecnológica he desarrollado
+                    conocimientos y habilidades mediante actividades
+                    y proyectos académicos relacionados con el
+                    análisis de datos, la gestión tecnológica y
+                    el análisis financiero.
+                </p>
+
+                <p style="margin-top: 12px;">
+                    Estoy interesada en continuar fortaleciendo
+                    mis competencias y adquirir experiencia que
+                    me permita crecer profesionalmente y aportar
+                    valor a las organizaciones.
+                </p>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+
+        <section id="contacto">
+            <h2 class="section-title">Contacto</h2>
+
+            <div class="contact-container">
+
+                <div class="contact-item">
+                    <strong>Correo electrónico:</strong><br>
+                    valeriamuneton1116903@correo.itm.edu.co
+                </div>
+
+                <div class="contact-item">
+                    <strong>Teléfono:</strong><br>
+                    +57 314 722 7299
+                </div>
+
+                <div class="contact-item">
+                    <strong>Facebook:</strong><br>
+                    Vale Jimenez
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+
+        <footer>
+            <p>© 2026 Valeria Muñeton Jimenez</p>
+            <p>Portafolio profesional | Administración Tecnológica</p>
+        </footer>
+
+    </div>
+
+    <!-- DESCARGAR PDF -->
+
+    <script>
+        function descargarPDF() {
+
+            const elemento = document.getElementById('portafolio');
+
+            const opciones = {
+                margin: [8, 8, 8, 8],
+
+                filename: 'Portafolio_Valeria_Muneton_Jimenez.pdf',
+
+                image: {
+                    type: 'jpeg',
+                    quality: 0.98
+                },
+
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    scrollY: 0
+                },
+
+                jsPDF: {
+                    unit: 'mm',
+                    format: 'a4',
+                    orientation: 'portrait'
+                },
+
+                pagebreak: {
+                    mode: ['css', 'legacy']
+                }
+            };
+
+            html2pdf()
+                .set(opciones)
+                .from(elemento)
+                .save();
+        }
+    </script>
+
+</body>
+</html>
